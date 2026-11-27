@@ -1,0 +1,62 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.db
+*.db-shm
+*.db-wal
+*.sqlite3
+*.log
+.pytest_cache/
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/
+
+# Environment & Local Secrets
+.env
+.env.*
+!.env.example
+
+# Backups, Temporary Sessions & Legacy Artifacts
+backups/
+test-tmp-session/
+/package-lock.json
+AI_Powered_Autonomous_QA_Agent_Customer_Guide.pdf
+QA_Agent_Redesign_Architecture_and_Plan.pdf
+
+# Virtual Environments
+venv/
+.venv/
+env/
+ENV/
+
+# Playwright & Node
+node_modules/
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+automation/.playwright-browsers/
+automation/execution-artifacts/
+automation/tests/generated/
+
+# Execution Evidence (retain only documentation screenshots)
+/demo_evidence/*
+!/demo_evidence/enterprise-indigo-polish-20261127/
+/demo_evidence/enterprise-indigo-polish-20261127/*
+!/demo_evidence/enterprise-indigo-polish-20261127/*.png
+!/demo_evidence/enterprise-indigo-redesign-20261127/
+/demo_evidence/enterprise-indigo-redesign-20261127/*
+!/demo_evidence/enterprise-indigo-redesign-20261127/*.png
+!/demo_evidence/dashboard-live-20261126/
+/demo_evidence/dashboard-live-20261126/*
+!/demo_evidence/dashboard-live-20261126/run18-view-results.png
+
+# OS & IDE
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+

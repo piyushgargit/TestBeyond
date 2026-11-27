@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TestBeyond — Autonomous AI Quality Engineering Platform</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234F46E5'/%3E%3Cpath d='M8.5 17.2l4.2 4.1 10.8-10.8' fill='none' stroke='%23FFFFFF' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M18.5 10.5h5v5' fill='none' stroke='%23EEF2FF' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Persistent Collapsible Sidebar -->
+    <aside id="app-sidebar" class="sidebar" aria-label="Primary navigation">
+      <div class="sidebar-brand">
+        <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true" style="flex-shrink:0">
+          <rect width="32" height="32" rx="8" fill="#4F46E5"></rect>
+          <path d="M8.5 17.2l4.2 4.1 10.8-10.8" fill="none" stroke="#FFFFFF" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"></path>
+          <path d="M18.5 10.5h5v5" fill="none" stroke="#EEF2FF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+        <div class="brand-wordmark">
+          <div class="brand-title">Test<span class="beyond">Beyond</span></div>
+          <div class="brand-sub">Autonomous execution. Human governance.</div>
+        </div>
+      </div>
+
+      <nav id="sidebar-nav" class="sidebar-nav" aria-label="Modules">
+        <div class="nav-group">
+          <div class="nav-group-label">Workspace</div>
+          <button type="button" class="nav-item" data-route="overview" title="Overview">
+            <span class="nav-icon" data-icon="layout-dashboard"></span>
+            <span class="nav-label">Overview</span>
+          </button>
+          <button type="button" class="nav-item" data-route="stories" title="User Stories">
+            <span class="nav-icon" data-icon="book-open"></span>
+            <span class="nav-label">User Stories</span>
+          </button>
+          <button type="button" class="nav-item" data-route="cases" title="Test Cases">
+            <span class="nav-icon" data-icon="list-checks"></span>
+            <span class="nav-label">Test Cases</span>
+          </button>
+          <button type="button" class="nav-item" data-route="automation" title="Automation Studio">
+            <span class="nav-icon" data-icon="code-2"></span>
+            <span class="nav-label">Automation Studio</span>
+          </button>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-group-label">Quality Operations</div>
+          <button type="button" class="nav-item" data-route="workspace" title="Story Workspace">
+            <span class="nav-icon" data-icon="play-square"></span>
+            <span class="nav-label">Story Workspace</span>
+          </button>
+          <button type="button" class="nav-item" data-route="executions" title="Execution Center">
+            <span class="nav-icon" data-icon="activity"></span>
+            <span class="nav-label">Execution Center</span>
+          </button>
+          <button type="button" class="nav-item" data-route="defects" title="Defect Management">
+            <span class="nav-icon" data-icon="bug"></span>
+            <span class="nav-label">Defect Management</span>
+            <span id="nav-defects-badge" class="nav-badge hidden">0</span>
+          </button>
+          <button type="button" class="nav-item" data-route="approvals" title="Approval Center">
+            <span class="nav-icon" data-icon="shield-check"></span>
+            <span class="nav-label">Approval Center</span>
+            <span id="nav-approvals-badge" class="nav-badge hidden">0</span>
+          </button>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-group-label">Insights</div>
+          <button type="button" class="nav-item" data-route="analytics" title="Reports & Analytics">
+            <span class="nav-icon" data-icon="bar-chart-3"></span>
+            <span class="nav-label">Reports &amp; Analytics</span>
+          </button>
+          <button type="button" class="nav-item" data-route="notifications" title="Notifications">
+            <span class="nav-icon" data-icon="bell"></span>
+            <span class="nav-label">Notifications</span>
+            <span id="nav-unread-badge" class="nav-badge hidden">0</span>
+          </button>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-group-label">Configuration</div>
+          <button type="button" class="nav-item" data-route="settings" title="Settings">
+            <span class="nav-icon" data-icon="settings"></span>
+            <span class="nav-label">Settings</span>
+          </button>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <span class="sidebar-footer-text">ADO: {{ settings.AZURE_DEVOPS_ORG or 'local' }} / {{ settings.AZURE_DEVOPS_PROJECT or 'project' }}</span>
+        <span class="badge badge-indigo">v2</span>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="main-column">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="sidebar-toggle" type="button" class="btn btn-icon" aria-label="Toggle navigation sidebar" aria-expanded="true" onclick="TB.toggleSidebar()">
+            <span class="nav-icon" data-icon="panel-left"></span>
+          </button>
+          <span class="topbar-wordmark"><span class="test-part">Test</span><span class="beyond-part">Beyond</span></span>
+          <div class="topbar-breadcrumb">
+            <div class="topbar-title-row">
+              <h1 id="topbar-page-title" class="page-title">Overview</h1>
+            </div>
+            <div id="topbar-breadcrumb-sub" class="breadcrumb-sub">TestBeyond · Autonomous execution. Human governance.</div>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <span id="top-env-chip" class="chip" title="Configured target application and environment">
+            <span>Target:</span>
+            <strong id="top-env-label">Loading…</strong>
+          </span>
+          <span id="top-policy-chip" class="chip chip-indigo" title="Active script authorization policy">
+            <span>Policy:</span>
+            <strong id="top-policy-label">…</strong>
+          </span>
+          <span id="top-operator-chip" class="chip" title="Operator credential readiness">
+            <strong id="top-operator-label">Auth check…</strong>
+          </span>
+          <button type="button" class="btn btn-sm" onclick="TB.navigate('notifications')" title="Open Notifications">
+            <span class="nav-icon" data-icon="bell"></span>
+            <span id="top-unread-count">0</span>
+          </button>
+          <button id="theme-toggle" type="button" class="btn btn-sm" onclick="TB.toggleTheme()" aria-label="Toggle light or dark theme">
+            Light theme
+          </button>
+          <button id="refresh-btn" type="button" class="btn btn-sm btn-primary" onclick="TB.refreshAll(true)">
+            <span class="nav-icon" data-icon="refresh-cw"></span>
+            <span>Refresh</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="workspace-content" id="main-content">
+        <div id="global-error-banner" class="alert alert-danger hidden" role="alert" style="margin-bottom:16px">
+          <div>
+            <strong>Workspace notice:</strong>
+            <span id="global-error-text"></span>
+          </div>
+          <div class="row-gap">
+            <button type="button" class="btn btn-sm" onclick="TB.refreshAll(true)">Retry</button>
+            <button type="button" class="btn btn-sm" onclick="document.getElementById('global-error-banner').classList.add('hidden')">Dismiss</button>
+          </div>
+        </div>
+
+        <div id="global-toast" class="alert alert-success hidden" role="status" style="margin-bottom:16px">
+          <span id="global-toast-text"></span>
+          <button type="button" class="btn btn-sm" onclick="document.getElementById('global-toast').classList.add('hidden')">Close</button>
+        </div>
+
+        <div id="module-root" aria-live="polite">
+          <div class="card"><div class="card-body empty-state">Loading TestBeyond quality engineering workspace…</div></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Operator Confirmation & Credential Modal (No tokens persisted in localStorage) -->
+  <dialog id="operator-dialog" class="tb-dialog" aria-labelledby="op-dialog-title">
+    <form id="operator-dialog-form">
+      <div class="dialog-head">
+        <h2 id="op-dialog-title" class="card-title">Operator Authorization</h2>
+        <button type="button" id="op-dialog-close" class="btn btn-sm">Close</button>
+      </div>
+      <div class="dialog-body">
+        <p id="op-dialog-summary" class="small muted"></p>
+        <div id="op-reason-wrap" class="field-label hidden">
+          <label for="op-reason-input">Reason / Justification</label>
+          <textarea id="op-reason-input" class="textarea" rows="2" placeholder="Enter explicit audit reason"></textarea>
+        </div>
+        <div class="field-label">
+          <label for="op-id-input">Authorized Operator ID</label>
+          <input id="op-id-input" class="input" type="text" autocomplete="off" placeholder="e.g. qa_reviewer">
+        </div>
+        <div class="field-label">
+          <label for="op-token-input">Operator Token</label>
+          <input id="op-token-input" class="input" type="password" autocomplete="off" placeholder="Enter operator token (not stored)">
+        </div>
+        <label class="row-gap small" style="cursor:pointer">
+          <input id="op-confirm-check" type="checkbox">
+          <span id="op-confirm-label">I confirm this governed action.</span>
+        </label>
+        <p id="op-dialog-error" class="small hidden" style="color:var(--failure-fg);margin:0"></p>
+      </div>
+      <div class="dialog-foot">
+        <button type="button" id="op-dialog-cancel" class="btn">Cancel</button>
+        <button type="submit" id="op-dialog-submit" class="btn btn-primary">Confirm &amp; Execute</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="{{ url_for('static', filename='js/core.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/modules_workspace.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/modules_operations.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/modules_insights.js') }}"></script>
+  <script>
+    window.TB = window.TB || {};
+    function renderRegressionTrend(items) {
+      var el = document.getElementById('regression-trend-list');
+      if (!el) return;
+      var regs = (items || []).filter(function(r) { return r && r.execution_type === 'REGRESSION'; }).slice().sort(function(a, b) { return Number(a.id || 0) - Number(b.id || 0); });
+      if (!regs.length) { el.innerHTML = ''; el.textContent = 'No regression runs recorded.'; return; }
+      el.innerHTML = regs.map(function(r) {
+        return '<div class="trend-item"><strong>Run #' + Number(r.id) + '</strong><span>' + Number(r.passed_tests || 0) + ' passed \u00b7 ' + Number(r.failed_tests || 0) + ' failed \u00b7 ' + Number(r.skipped_tests || 0) + ' skipped \u00b7 ' + Number(r.blocked_tests || 0) + ' blocked</span></div>';
+      }).join('');
+    }
+    window.TB.renderRegressionTrend = renderRegressionTrend;
+    window.TB.bootstrapped = true;
+  </script>
+</body>
+</html>

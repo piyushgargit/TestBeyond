@@ -1,0 +1,10 @@
+# TestBeyond Python Dependencies (Python 3.11+ compatible)
+# Tested baseline runtime: Python 3.11.15
+Flask>=3.1.0,<4.0
+Werkzeug>=3.1.0,<4.0
+SQLAlchemy>=2.0.30,<3.0
+requests>=2.31.0,<3.0
+openai>=1.50.0,<3.0
+cryptography>=42.0.0
+python-dotenv>=1.0.0,<2.0
+pytest>=8.0.0
